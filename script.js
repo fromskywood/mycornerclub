@@ -171,11 +171,13 @@
     const price = CONTENT.price;
     const period = currentLang === 'ru' ? CONTENT.period_ru : CONTENT.period_en;
 
+    const oldPriceEl = $('#pricingOldPrice');
     const priceEl  = $('#pricingPrice');
     const periodEl = $('#pricingPeriod');
     const feats    = $('#pricingFeatures');
     const btn      = $('#pricingBtn');
 
+    if (oldPriceEl) oldPriceEl.textContent = CONTENT.oldPrice;
     if (priceEl) priceEl.textContent = price;
     if (periodEl) periodEl.textContent = period;
     if (btn) btn.textContent = c.cta;

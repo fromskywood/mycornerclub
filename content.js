@@ -12,8 +12,7 @@ const CONTENT = {
   telegramLink:  "#",             // ← замените на ссылку Telegram-канала
 
   // ── Цена ────────────────────────────────────
-  oldPrice: "1 300 ₽",
-  price:    "990 ₽",
+  price:    "1 300 ₽",
   period_ru: "в месяц",
   period_en: "per month",
 

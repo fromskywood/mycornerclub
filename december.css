@@ -35,3 +35,5 @@
 
 /* Lead with the title, then photography, then the invitation. */
 .december .oct-hero{grid-template-columns:1fr;gap:32px;text-align:center}.december .oct-hero>.hero-copy{width:100%;max-width:760px;margin-inline:auto}.december .oct-hero>.hero-art{width:100%;max-width:560px;box-sizing:border-box;margin-inline:auto}.december .hero-details>.eyebrow{margin-bottom:20px}.december .oct-hero .marathon-subtitle{margin-bottom:0}@media(max-width:600px){.december .oct-hero{gap:28px}.december .oct-hero>.hero-copy{text-align:left}}
+
+.december .audience{padding-block:85px 0}.audience-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;margin-top:36px}.audience-grid article{border-top:1px solid #bba38b;padding-top:24px}.audience-grid h3{font-size:30px;line-height:1.2;color:var(--terracotta);margin:0 0 16px}.audience-grid p{color:var(--muted-ink);margin:0}@media(max-width:600px){.december .audience{padding-top:60px}.audience-grid{grid-template-columns:1fr;gap:28px;margin-top:28px}.audience-grid h3{font-size:27px}}

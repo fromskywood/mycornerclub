@@ -43,6 +43,9 @@
       el.textContent = lang === 'ru' ? el.dataset.langRu : el.dataset.langEn;
     });
 
+    const presetsLink = $('#presets-link');
+    if (presetsLink) presetsLink.href = 'presets.html?lang=' + lang;
+
     // Toggle privacy popup language blocks
     const privacyRu = $('#privacyRu');
     const privacyEn = $('#privacyEn');

@@ -1,7 +1,7 @@
 const example=(slug,caption)=>({before:`assets/presets/${slug}-before.jpg`,after:`assets/presets/${slug}-after.jpg`,caption});
 const presetPacks = [
- {id:'2026',title:'2026',count:'10 пресетов',description:'Новая коллекция: тёплый цвет и винтажное настроение в современной стилистике. Для твоих новых историй.',rub:'1 900 ₽',eur:'20 €',payments:{rub:null,eur:null},examples:[example('creamy','Creamy'),example('sarah','Sarah'),example('vintage-wood','Vintage Wood')]},
- {id:'all',title:'All Presets',count:'55 пресетов',description:'Полная коллекция: 45 пресетов прошлых лет и 10 пресетов 2026 года. Больше оттенков настроения для разных сюжетов и съёмок.',rub:'5 000 ₽',eur:'50 €',payments:{rub:null,eur:null},examples:[example('gold-xmas','Gold Xmas'),example('gelsamino','Gelsamino'),example('portofino','Portofino')]}
+ {id:'2026',title:'2026',count:'10 пресетов',description:'Новая коллекция: тёплый цвет и винтажное настроение в современной стилистике. Для твоих новых историй.',rub:'1 900 ₽',eur:'20 €',payments:{rub:null,eur:null},examples:[example('vintage-italy','Milan Vintage'),example('sarah','Sarah'),example('drama','Drama'),example('vintage-wood','Vintage Wood')]},
+ {id:'all',title:'All Presets',count:'55 пресетов',description:'Полная коллекция: 45 пресетов прошлых лет и 10 пресетов 2026 года. Больше оттенков настроения для разных сюжетов и съёмок.',rub:'5 000 ₽',eur:'50 €',payments:{rub:null,eur:null},examples:[example('gold-xmas','Gold Xmas'),example('gelsamino','Gelsamino'),example('portofino','Portofino'),example('creamy','Creamy')]}
 ];
 let language=new URLSearchParams(location.search).get('lang')==='en'?'en':'ru';
 const t=(ru,en)=>language==='en'?en:ru;
@@ -27,6 +27,30 @@ for(const pack of presetPacks){
   frame.insertAdjacentHTML('beforeend',`<span class="comparison-line" aria-hidden="true"></span><span class="comparison-label before">${t('До','Before')}</span><span class="comparison-label after">${t('После','After')}</span>`);frame.append(slider);
   const caption=document.createElement('figcaption');caption.textContent=example.caption;figure.append(frame,caption);gallery.append(figure);
  }
+ const paging=document.createElement('div');
+ paging.className='example-paging';
+ const counter=document.createElement('span');
+ counter.setAttribute('aria-live','polite');
+ const arrow=(direction,label)=>{
+   const button=document.createElement('button');
+   button.type='button';
+   button.textContent=direction<0?'←':'→';
+   button.setAttribute('aria-label',label);
+   button.onclick=()=>gallery.scrollBy({left:direction*gallery.children[1].offsetLeft,behavior:'smooth'});
+   return button;
+ };
+ const prev=arrow(-1,t('Предыдущий пример','Previous example'));
+ const next=arrow(1,t('Следующий пример','Next example'));
+ paging.append(prev,counter,next);
+ gallery.after(paging);
+ const refresh=()=>{
+   const current=Math.round(gallery.scrollLeft/(gallery.children[1].offsetLeft||1));
+   counter.textContent=(current+1)+' / '+gallery.children.length;
+   prev.disabled=current<=0;
+   next.disabled=current>=gallery.children.length-1;
+ };
+ gallery.addEventListener('scroll',refresh);
+ refresh();
  collections.append(section);
 }
 }
@@ -50,7 +74,7 @@ const englishContent = {
  '.preset-header nav a[href="#for-whom"]':'Who it’s for',
  '.preset-hero .preset-eyebrow':'Colour you’ll want to stay in',
  '.preset-hero h1':'Your stories.<br>Our signature mood.',
- '.preset-subtitle':'My Corner Presets',
+ '.preset-subtitle':'Presets',
  '.preset-hero > p:nth-of-type(3)':'Warm tones, a gentle vintage mood and a modern approach to colour. Edits that capture not just what you saw, but how it felt.',
  '.preset-hero > .preset-button':'Explore the collections ↘',
  '.preset-signature':'happiness in the moment',
@@ -77,8 +101,8 @@ const translatedAttributes=[
  ['.preset-header > a img','alt','My Corner — home'],
  ['.preset-header nav','aria-label','Navigation'],
  ['.preset-hero-photos','aria-label','Photos edited with our presets'],
- ['.preset-hero-photos img:nth-child(1)','alt','Soft light in Portofino'],
- ['.preset-hero-photos img:nth-child(2)','alt','Warm festive lights'],
+ ['.preset-hero-photos img:nth-child(1)','alt','Portrait by a canal in Venice'],
+ ['.preset-hero-photos img:nth-child(2)','alt','Woman in white sunglasses and a red dress'],
  ['.preset-hero-photos img:nth-child(3)','alt','Portrait in a city gallery'],
  ['.preset-close','aria-label','Close']
 ].map(([selector,attribute,en])=>{const el=document.querySelector(selector);return {el,attribute,en,ru:el.getAttribute(attribute)};});

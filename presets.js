@@ -1,7 +1,7 @@
 const example=(slug,caption)=>({before:`assets/presets/${slug}-before.jpg`,after:`assets/presets/${slug}-after.jpg`,caption});
 const presetPacks = [
  {id:'2026',title:'2026',count:'10 пресетов',description:'Новая коллекция: тёплый цвет и винтажное настроение в современной стилистике. Для твоих новых историй.',rub:'1 900 ₽',eur:'20 €',payments:{rub:null,eur:null},examples:[example('vintage-italy','Milan Vintage'),example('sarah','Sarah'),example('drama','Drama'),example('vintage-wood','Vintage Wood')]},
- {id:'all',title:'All Presets',count:'55 пресетов',description:'Полная коллекция: 45 пресетов прошлых лет и 10 пресетов 2026 года. Больше оттенков настроения для разных сюжетов и съёмок.',rub:'5 000 ₽',eur:'50 €',payments:{rub:null,eur:null},examples:[example('gold-xmas','Gold Xmas'),example('gelsamino','Gelsamino'),example('portofino','Portofino'),example('creamy','Creamy')]}
+ {id:'all',title:'All Presets',count:'55 пресетов',description:'Полная коллекция: 45 пресетов прошлых лет и 10 пресетов 2026 года. Больше оттенков настроения для разных сюжетов и съёмок.',rub:'5 000 ₽',eur:'50 €',payments:{rub:null,eur:null},examples:[example('gold-xmas','Gold Xmas'),example('portofino','Portofino'),example('creamy','Creamy'),example('gelsamino','Gelsamino')]}
 ];
 let language=new URLSearchParams(location.search).get('lang')==='en'?'en':'ru';
 const t=(ru,en)=>language==='en'?en:ru;

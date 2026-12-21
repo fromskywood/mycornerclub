@@ -77,7 +77,6 @@ const englishContent = {
  '.preset-subtitle':'Presets',
  '.preset-hero > p:nth-of-type(3)':'Warm tones, a gentle vintage mood and a modern approach to colour. Edits that capture not just what you saw, but how it felt.',
  '.preset-hero > .preset-button':'Explore the collections ↘',
- '.preset-signature':'happiness in the moment',
  '.preset-intro .preset-eyebrow':'From our shoots to yours',
  '.preset-intro h2':'A familiar frame.<br><em>A new feeling.</em>',
  '.preset-intro > p:nth-of-type(2)':'We use these presets for our personal photography and commercial work with brands. They bring a cohesive mood to everyday details, portraits, product photography and visual stories for social media.',

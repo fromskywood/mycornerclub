@@ -12,7 +12,8 @@
  .preset-example{flex:0 0 min(86%,360px);scroll-snap-align:start}
  .preset-example:last-child{margin-right:max(14%,calc(100% - 360px))}
  .comparison{touch-action:auto}
- .comparison input{inset:auto;top:0;left:clamp(0px,calc(var(--split) - 25px),calc(100% - 50px));width:50px;touch-action:pan-y}
+ .comparison input{pointer-events:none}
+ .comparison-grip{position:absolute;z-index:4;top:0;bottom:0;left:clamp(0px,calc(var(--split) - 25px),calc(100% - 50px));width:50px;touch-action:none;user-select:none;cursor:ew-resize}
  .comparison img{pointer-events:none}
  .example-paging{display:flex;align-items:center;justify-content:center;gap:18px;font-size:16px}
  .example-paging button{width:44px;height:44px;font-size:22px;border:1px solid currentColor;border-radius:50%;background:none;color:var(--terracotta);cursor:pointer}

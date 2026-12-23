@@ -18,11 +18,37 @@ for(const pack of presetPacks){
   const frame=document.createElement('div');frame.className='comparison';
   for(const [key,label] of [['before',t('До обработки','Before editing')],['after',t('После обработки','After editing')]]){const img=document.createElement('img');img.src=example[key];img.alt=`${example.caption}: ${label.toLowerCase()}`;img.loading='lazy';img.draggable=false;img.className='comparison-'+key;frame.append(img);}
   const slider=document.createElement('input');slider.type='range';slider.min='0';slider.max='100';slider.value='50';slider.setAttribute('aria-label',`${pack.title}, ${t('пример','example')} ${index+1}: ${t('сравнение до и после','before and after comparison')}`);
-  const update=()=>{frame.style.setProperty('--split',slider.value+'%');slider.setAttribute('aria-valuetext',`${slider.value}% ${t('исходного кадра','original image')}`);};slider.addEventListener('input',update);
-  const move=event=>{const rect=frame.getBoundingClientRect();slider.value=Math.max(0,Math.min(100,(event.clientX-rect.left)/rect.width*100));update();};
-  slider.addEventListener('pointerdown',event=>{event.preventDefault();slider.focus();slider.setPointerCapture(event.pointerId);move(event);});
-  slider.addEventListener('pointermove',event=>{if(slider.hasPointerCapture(event.pointerId))move(event);});
-  slider.addEventListener('pointerup',event=>{if(slider.hasPointerCapture(event.pointerId))slider.releasePointerCapture(event.pointerId);});update();
+  const update=()=>{frame.style.setProperty('--split',(drag?.percent ?? slider.value)+'%');slider.setAttribute('aria-valuetext',`${slider.value}% ${t('исходного кадра','original image')}`);};slider.addEventListener('input',update);
+  // Keep the native range for keyboard access. On narrow screens only
+  // the divider captures a drag, leaving the photo free for swiping.
+  const grip=document.createElement('span');
+  grip.className='comparison-grip';
+  grip.setAttribute('aria-hidden','true');
+  frame.append(grip);
+  let drag=null;
+  const move=event=>{
+    if(!drag || drag.id!==event.pointerId)return;
+    const percent=(event.clientX-drag.left)/drag.width*100;
+    drag.percent=Math.max(0,Math.min(100,percent));
+    slider.value=drag.percent;
+    update();
+  };
+  for(const target of [slider,grip]){
+    target.addEventListener('pointerdown',event=>{
+      if(drag || !event.isPrimary || event.button!==0)return;
+      event.preventDefault();
+      const {left,width}=frame.getBoundingClientRect();
+      const offset=target===grip ? event.clientX-left-width*slider.value/100 : 0;
+      drag={id:event.pointerId,left:left+offset,width};
+      target.setPointerCapture(event.pointerId);
+      if(target===slider)slider.focus({preventScroll:true});
+      move(event);
+    });
+    target.addEventListener('pointermove',move);
+    const finish=event=>{if(drag?.id===event.pointerId)drag=null;};
+    for(const type of ['pointerup','pointercancel','lostpointercapture'])target.addEventListener(type,finish);
+  }
+  update();
   frame.insertAdjacentHTML('beforeend',`<span class="comparison-line" aria-hidden="true"></span><span class="comparison-label before">${t('До','Before')}</span><span class="comparison-label after">${t('После','After')}</span>`);frame.append(slider);
   const caption=document.createElement('figcaption');caption.textContent=example.caption;figure.append(frame,caption);gallery.append(figure);
  }
@@ -62,7 +88,6 @@ const englishContent = {
  '.preset-hero > p:nth-of-type(3)':'Warm tones, a gentle vintage mood and a modern approach to colour. Edits that capture not just what you saw, but how it felt.',
  '.preset-hero > .preset-button':'Explore the collections ↘',
  '.preset-intro .preset-eyebrow':'From our shoots to yours',
- '.preset-intro h2':'A familiar frame.<br><em>A new feeling.</em>',
  '.preset-intro > p:nth-of-type(2)':'We use these presets for our personal photography and commercial work with brands. They bring a cohesive mood to everyday details, portraits, product photography and visual stories for social media.',
  '.preset-intro .preset-small':'A preset is a starting point. The result depends on the light and your original photo: a small adjustment to exposure or white balance may be all you need.',
  '.preset-audience > .preset-eyebrow':'For big projects and little moments',

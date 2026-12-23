@@ -1,7 +1,7 @@
 const example=(slug,caption)=>({before:`assets/presets/${slug}-before.jpg`,after:`assets/presets/${slug}-after.jpg`,caption});
 const presetPacks = [
  {id:'2026',title:'2026',count:12,description:'Новая коллекция: тёплый цвет и винтажное настроение в современной стилистике. Для твоих новых историй.',rub:'2 500 ₽',checkout:'https://shagaischool.ru/checkout-presets-2026-new',examples:[example('vintage-italy','Milan Vintage'),example('sarah','Sarah'),example('drama','Drama'),example('vintage-wood','Vintage Wood')]},
- {id:'all',title:'All Presets',count:57,description:'Полная коллекция: 45 пресетов прошлых лет и 12 пресетов 2026 года. Больше оттенков настроения для разных сюжетов и съёмок.',rub:'5 500 ₽',checkout:'https://shagaischool.ru/checkout-presets-2026-gold',examples:[example('gold-xmas','Gold Xmas'),example('portofino','Portofino'),example('creamy','Creamy'),example('gelsamino','Gelsamino')]}
+ {id:'all',title:'Golden Pack',count:57,description:'Полная коллекция: 45 пресетов прошлых лет и 12 пресетов 2026 года. Больше оттенков настроения для разных сюжетов и съёмок.',rub:'5 500 ₽',checkout:'https://shagaischool.ru/checkout-presets-2026-gold',examples:[example('gold-xmas','Gold Xmas'),example('portofino','Portofino'),example('creamy','Creamy'),example('gelsamino','Gelsamino')]}
 ];
 let language=new URLSearchParams(location.search).get('lang')==='en'?'en':'ru';
 const t=(ru,en)=>language==='en'?en:ru;

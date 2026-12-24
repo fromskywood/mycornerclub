@@ -82,7 +82,6 @@ for(const pack of presetPacks){
 const englishContent = {
  '.preset-header nav a[href="#collections"]':'Collections',
  '.preset-header nav a[href="#for-whom"]':'Who it’s for',
- '.preset-hero h1':'Your stories.<br>Our signature mood.',
  '.preset-subtitle':'Presets',
  '.preset-hero > .preset-subtitle + p':'Warm tones, a gentle vintage mood and a modern approach to colour. Edits that capture not just what you saw, but how it felt.',
  '.preset-hero > .preset-button':'Explore the collections ↘',
